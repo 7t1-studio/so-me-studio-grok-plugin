@@ -24,6 +24,9 @@ class ValidationTests(unittest.TestCase):
                                                    "headers": dict(validator.AUTH_MODE_HEADERS)}}}
         self.write(".cursor-plugin/plugin.json", json.dumps(self.manifest))
         self.write("mcp.json", json.dumps(self.mcp))
+        self.grok_manifest = dict(self.manifest, mcpServers="./.mcp.json")
+        self.write(".grok-plugin/plugin.json", json.dumps(self.grok_manifest))
+        self.write(".mcp.json", json.dumps(self.mcp))
         self.write("assets/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg"/>')
         self.write("README.md", "Test package")
         self.write("LICENSE", "Test fixture only")
@@ -141,6 +144,34 @@ class ValidationTests(unittest.TestCase):
             self.write(".cursor-plugin/plugin.json", json.dumps(dict(self.manifest, logo="assets/outside.svg")))
             with self.assertRaisesRegex(validator.ValidationError, "leaves the plugin"):
                 validator.validate(self.root)
+
+
+    def test_grok_manifest_must_agree_with_cursor_manifest(self):
+        for field, value in (("version", "9.9.9"), ("name", "other-plugin"), ("description", "Different.")):
+            with self.subTest(field=field):
+                self.write(".grok-plugin/plugin.json", json.dumps(dict(self.grok_manifest, **{field: value})))
+                with self.assertRaisesRegex(validator.ValidationError, "must agree"):
+                    validator.validate(self.root)
+        self.write(".grok-plugin/plugin.json", json.dumps(dict(self.grok_manifest, mcpServers=self.mcp)))
+        with self.assertRaisesRegex(validator.ValidationError, "inline"):
+            validator.validate(self.root)
+
+    def test_grok_mcp_config_is_the_cursor_one_with_an_explicit_transport(self):
+        shipped_root = Path(__file__).resolve().parents[1]
+        cursor = json.loads((shipped_root / "mcp.json").read_text(encoding="utf-8"))
+        grok = json.loads((shipped_root / ".mcp.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(grok["mcpServers"]), set(cursor["mcpServers"]))
+        server, grok_server = cursor["mcpServers"]["social-media-studio"], grok["mcpServers"]["social-media-studio"]
+        self.assertEqual(grok_server, dict(server, type="http"))
+        validator.validate_mcp(grok)
+
+    def test_grok_manifest_version_matches_the_shipped_cursor_manifest(self):
+        shipped_root = Path(__file__).resolve().parents[1]
+        cursor = json.loads((shipped_root / ".cursor-plugin/plugin.json").read_text(encoding="utf-8"))
+        grok = json.loads((shipped_root / ".grok-plugin/plugin.json").read_text(encoding="utf-8"))
+        for field in ("name", "version", "description", "license"):
+            self.assertEqual(grok[field], cursor[field], field)
+        self.assertEqual(grok["mcpServers"], "./.mcp.json")
 
 
 if __name__ == "__main__":

@@ -2,9 +2,9 @@
 
 Plan, schedule, and publish your brand's social media posts from Grok Bot to the accounts you have connected in Social media studio. Destinations include X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, Mastodon, WordPress, Dev.to, Dribbble, Discord, and Slack. Write and save drafts, schedule a week of posts, create threads, add an automatic first comment, check images and videos against platform rules, and review or change your posting calendar.
 
-This is a **Cursor-format plugin for Grok Bot**, maintained by 7t1 Studio. Grok Bot installs plugins from the marketplace that xAI shares with Cursor. The package connects to Social media studio's hosted MCP service; it does not run a new backend or need an xAI API key.
+This is a **Cursor-format plugin for Grok Bot** with a Grok Build manifest, maintained by 7t1 Studio. Grok Bot installs plugins from the marketplace that xAI shares with Cursor; Grok Build, xAI's terminal coding agent, installs them from the [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) repository. The package connects to Social media studio's hosted MCP service; it does not run a new backend or need an xAI API key.
 
-**Release status:** version 1.2.0 brings the skill in line with the Social media studio plugins for Claude and ChatGPT: the current 30-tool posting catalog, upload links for files that are on the user's device, and Reddit and Google Business Profile marked as unsupported. It is prepared for the [Grok Bot marketplace submission](https://x.ai/bot/marketplace/submit-a-plugin). See [submission preparation](docs/submission.md), [OAuth readiness](docs/oauth-readiness.md), and [public endpoint evidence](docs/live-checks.json).
+**Release status:** version 1.2.1 adds the Grok Build manifest (`.grok-plugin/plugin.json` and `.mcp.json`) for the xAI plugin marketplace listing. Version 1.2.0 brought the skill in line with the Social media studio plugins for Claude and ChatGPT: the current 30-tool posting catalog, upload links for files that are on the user's device, and Reddit and Google Business Profile marked as unsupported. It was submitted to the [Grok Bot marketplace](https://x.ai/bot/marketplace/submit-a-plugin) on November 6, 2026. See [submission preparation](docs/submission.md), [OAuth readiness](docs/oauth-readiness.md), and [public endpoint evidence](docs/live-checks.json).
 
 ## What it includes
 
@@ -23,6 +23,8 @@ The posting endpoint exposes 30 tools. Analytics, inbox replies, account adminis
 
 Find **Social media studio** in Grok Bot's plugin marketplace, add it, and sign in to Social media studio in the browser. Installed plugins belong to the Grok Bot account and are available to all of its Bots.
 
+In Grok Build, install it from the xAI marketplace with `grok plugin install social-media-studio --trust` once the listing is live, or directly from this repository with `grok plugin install 7t1-studio/so-me-studio-grok-plugin --trust`. Then authenticate the `social-media-studio` MCP server (press `i` in `/mcps`), which opens the same browser sign-in.
+
 You need a Social media studio workspace with API/MCP access, enough credits, and the social accounts you want to post to already connected. Entitlements shown in your workspace are authoritative.
 
 | Setting | Value |
@@ -34,9 +36,9 @@ You need a Social media studio workspace with API/MCP access, enough credits, an
 | Scope | `mcp` |
 | Secrets included in package | None |
 
-The `X-MCP-Auth-Mode: oauth` header in `mcp.json` is **required**. The posting endpoint returns an HTTP 401 OAuth challenge only to a client that sends this header, and Grok Bot needs that challenge to open its sign-in flow. Without the header Grok Bot fails the connection with `no_auth_link`. The header carries no credential, so the package still contains no secret. The package validator accepts this one header and rejects every other header.
+The `X-MCP-Auth-Mode: oauth` header in `mcp.json` and `.mcp.json` is **required**. The posting endpoint returns an HTTP 401 OAuth challenge only to a client that sends this header, and Grok Bot and Grok Build need that challenge to open their sign-in flow. Without the header Grok Bot fails the connection with `no_auth_link`. The header carries no credential, so the package still contains no secret. The package validator accepts this one header and rejects every other header.
 
-The manifest and MCP configuration follow [Cursor's plugin reference](https://cursor.com/docs/reference/plugins). See [OAuth readiness](docs/oauth-readiness.md) for the callback and resource details.
+The manifest and MCP configuration follow [Cursor's plugin reference](https://cursor.com/docs/reference/plugins). Grok Build reads only `.grok-plugin/` or `.claude-plugin/` manifests and a root `.mcp.json`, so the package carries `.grok-plugin/plugin.json` and `.mcp.json` with the same metadata, skill, and server; the package validator checks that the two manifests agree. See [OAuth readiness](docs/oauth-readiness.md) for the callback and resource details.
 
 ## Try it
 
@@ -88,8 +90,10 @@ To try the server in Grok Bot before the listing is live, ask the Bot in chat: "
 ## Package contents
 
 ```text
-.cursor-plugin/plugin.json    Listing metadata and component paths
-mcp.json                      Hosted posting MCP configuration
+.cursor-plugin/plugin.json    Listing metadata and component paths (Cursor and Grok Bot)
+.grok-plugin/plugin.json      The same metadata for Grok Build and the xAI marketplace
+mcp.json                      Hosted posting MCP configuration (Cursor format)
+.mcp.json                     Hosted posting MCP configuration (Grok Build format)
 skills/social-posting/        Posting workflow, media checks, and upload routes
 scripts/upload_media.py       Optional streaming upload helper
 scripts/check-mcp-posting.cjs Public production probe

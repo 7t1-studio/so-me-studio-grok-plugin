@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "social-media-studio": {
+      "type": "http",
+      "url": "https://api.so-me.studio/mcp/posting",
+      "headers": {
+        "X-MCP-Auth-Mode": "oauth"
+      }
+    }
+  }
+}
