@@ -1,0 +1,22 @@
+{
+  "name": "social-media-studio",
+  "version": "1.2.1",
+  "description": "Plan, schedule, and publish your brand's social media posts to the accounts connected in Social media studio, including X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, and Mastodon. Supports images, videos, thread chains, and automatic first comments on supported platforms.",
+  "author": {
+    "name": "7t1 Studio / Social media studio",
+    "email": "support@so-me.studio",
+    "url": "https://so-me.studio"
+  },
+  "homepage": "https://docs.so-me.studio/mcp/overview",
+  "repository": "https://github.com/7t1-studio/so-me-studio-grok-plugin",
+  "license": "MIT",
+  "keywords": [
+    "social media studio",
+    "so-me studio",
+    "so-me.studio",
+    "social-media-studio",
+    "7t1 studio"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

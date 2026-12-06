@@ -5,6 +5,10 @@ Manifest field types follow https://cursor.com/docs/reference/plugins (2026-09-1
 The MCP checks intentionally enforce this package's OAuth-only remote-server
 profile; they are narrower than Cursor's general MCP format. This is a local
 packaging check, not a substitute for loading the plugin in Cursor/Grok Bot.
+
+The Grok Build manifest (.grok-plugin/plugin.json, with .mcp.json) must describe
+the same package: Grok Build reads only .grok-plugin/ or .claude-plugin/ manifests
+and the marketplace tooling takes the version from .grok-plugin/ first.
 """
 
 import argparse
@@ -221,6 +225,16 @@ def validate(root):
         require(name == path.parent.name, "Skill name must match its directory")
         scalar_frontmatter(text, "description")
         validate_markdown_links(root, path)
+    grok_manifest = read_json(local_path(root, ".grok-plugin/plugin.json"))
+    require(isinstance(grok_manifest, dict), "Grok plugin manifest must be a JSON object")
+    for field in ("name", "version", "description", "license"):
+        require(grok_manifest.get(field) == manifest.get(field),
+                f"Grok and Cursor manifests must agree on {field}")
+    grok_mcp_source = grok_manifest.get("mcpServers", ".mcp.json")
+    require(isinstance(grok_mcp_source, str),
+            "Grok manifest must reference the MCP configuration file; Grok Build ignores inline servers")
+    validate_mcp(read_json(local_path(root, grok_mcp_source)))
+    validate_mcp(read_json(local_path(root, ".mcp.json")))
     for required in ("README.md", "LICENSE"):
         require(local_path(root, required).is_file(), f"Submission requires {required}")
     return {"name": manifest["name"], "skills": len(skills), "mcpServers": 1}
