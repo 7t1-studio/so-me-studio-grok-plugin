@@ -17,7 +17,7 @@ This is a **Cursor-format plugin for Grok Bot** with a Grok Build manifest, main
 - Publish now, schedule with a timezone, reschedule, or cancel upcoming posts.
 - Review the calendar and report actual publication status.
 
-The posting endpoint exposes 30 tools. Analytics, inbox replies, account administration, billing, bulk deletion, and AI image or video generation are outside this plugin. Reddit and Google Business Profile are not supported in this release. Telegram and WhatsApp are outside the posting flow. Supported formats and post types depend on the destination and workspace entitlements.
+The posting endpoint exposes 78 tools: posting, post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. Team management, account administration, billing, bulk deletion, and AI image or video generation are outside this plugin. Reddit and Google Business Profile posting are not supported in this release. Telegram and WhatsApp are outside the posting flow. Supported formats and post types depend on the destination and workspace entitlements.
 
 ## Connect
 

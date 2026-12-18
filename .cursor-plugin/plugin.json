@@ -1,7 +1,7 @@
 {
   "name": "social-media-studio",
-  "version": "1.2.1",
-  "description": "Plan, schedule, and publish your brand's social media posts to the accounts connected in Social media studio, including X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, and Mastodon. Supports images, videos, thread chains, and automatic first comments on supported platforms.",
+  "version": "1.3.0",
+  "description": "Plan, schedule, and publish your brand's social media posts to the accounts connected in Social media studio, including X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, and Mastodon. Supports images, videos, thread chains, and automatic first comments on supported platforms. Also handles post approvals, Platform Sync and Auto-share rules, analytics, and inbox and comment replies.",
   "author": {
     "name": "7t1 Studio / Social media studio",
     "email": "support@so-me.studio"
