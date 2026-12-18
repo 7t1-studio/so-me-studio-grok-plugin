@@ -1,12 +1,28 @@
 // Credential-free deployment smoke test. Never creates a post or OAuth session.
 const assert = require('node:assert/strict');
+// The 78 tools of the hosted posting endpoint: the 30 posting tools plus the 48 assistant
+// tools (approvals, team notes, Platform Sync, Auto-share, analytics, inbox and comments).
 const expectedTools = [
   'validate_post_media', 'get_media_rules', 'list_posts', 'get_post', 'create_post', 'update_post',
   'schedule_post', 'unschedule_post', 'delete_post', 'retry_post', 'get_calendar_posts',
   'list_drafts', 'get_draft', 'create_draft', 'update_draft', 'delete_draft', 'convert_draft',
   'list_accounts', 'get_account', 'list_media', 'search_media', 'get_media_file',
-  'list_media_folders', 'presign_media_upload', 'request_media_upload', 'get_media_upload',
-  'list_pinterest_boards', 'list_discord_channels', 'list_slack_channels', 'get_tiktok_creator_info',
+  'list_media_folders', 'presign_media_upload', 'list_pinterest_boards', 'list_discord_channels',
+  'list_slack_channels', 'get_tiktok_creator_info', 'list_approvals', 'approve_post',
+  'reject_post', 'update_review_comment', 'resubmit_post', 'list_post_comments',
+  'add_post_comment', 'update_post_comment', 'delete_post_comment', 'mark_comments_as_read',
+  'list_team_members', 'get_platform_sync_overview', 'get_platform_sync_history',
+  'create_platform_sync_rule', 'update_platform_sync_rule', 'pause_platform_sync_rule',
+  'resume_platform_sync_rule', 'delete_platform_sync_rule', 'retry_platform_sync_delivery',
+  'cancel_platform_sync_delivery', 'list_auto_share_sources', 'get_auto_share_source_options',
+  'list_auto_share_rules', 'get_auto_share_rule_items', 'create_auto_share_rule',
+  'update_auto_share_rule', 'set_auto_share_rule_enabled', 'run_auto_share_rule_now',
+  'delete_auto_share_rule', 'get_analytics_overview', 'get_top_posts', 'get_account_analytics',
+  'get_account_content_analytics', 'get_post_analytics', 'get_inbox_overview',
+  'list_conversations', 'get_messages', 'search_inbox_messages', 'list_saved_replies',
+  'reply_to_conversation', 'send_private_reply', 'react_to_message', 'hide_inbox_message',
+  'edit_inbox_message', 'delete_inbox_message', 'update_conversation', 'assign_conversation',
+  'update_conversations_bulk', 'request_media_upload', 'get_media_upload',
 ];
 
 async function checkMcpPosting(baseUrl = 'https://api.so-me.studio', fetchImpl = fetch) {

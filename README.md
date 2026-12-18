@@ -4,7 +4,7 @@ Plan, schedule, and publish your brand's social media posts from Grok Bot to the
 
 This is a **Cursor-format plugin for Grok Bot** with a Grok Build manifest, maintained by 7t1 Studio. Grok Bot installs plugins from the marketplace that xAI shares with Cursor; Grok Build, xAI's terminal coding agent, installs them from the [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) repository. The package connects to Social media studio's hosted MCP service; it does not run a new backend or need an xAI API key.
 
-**Release status:** version 1.2.1 adds the Grok Build manifest (`.grok-plugin/plugin.json` and `.mcp.json`) for the xAI plugin marketplace listing. Version 1.2.0 brought the skill in line with the Social media studio plugins for Claude and ChatGPT: the current 30-tool posting catalog, upload links for files that are on the user's device, and Reddit and Google Business Profile marked as unsupported. It was submitted to the [Grok Bot marketplace](https://x.ai/bot/marketplace/submit-a-plugin) on November 6, 2026. See [submission preparation](docs/submission.md), [OAuth readiness](docs/oauth-readiness.md), and [public endpoint evidence](docs/live-checks.json).
+**Release status:** version 1.3.0 adds the assistant tools of the hosted endpoint (78 tools in all): post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and inbox and comment replies. Version 1.2.1 added the Grok Build manifest (`.grok-plugin/plugin.json` and `.mcp.json`) for the xAI plugin marketplace listing. It was submitted to the [Grok Bot marketplace](https://x.ai/bot/marketplace/submit-a-plugin) on November 6, 2026. See [submission preparation](docs/submission.md), [OAuth readiness](docs/oauth-readiness.md), and [public endpoint evidence](docs/live-checks.json).
 
 ## What it includes
 
@@ -66,6 +66,16 @@ python3 scripts/upload_media.py /path/to/private-upload-plan.json
 
 The plan is an array of objects containing `filePath`, `fileId`, `uploadUrl`, `mimetype`, and exact `size` in bytes. Do not commit plans or paste signed URLs into chats. The helper sends only the file bytes and content headers, does not follow redirects, and reports file IDs that still need backend verification. See the [posting skill](skills/social-posting/SKILL.md) for the complete sequence.
 
+## Network endpoints and credentials
+
+| Endpoint | Used by | Why |
+| --- | --- | --- |
+| `https://api.so-me.studio/mcp/posting` | The MCP server in `.mcp.json` | Every tool call. |
+| `https://api.so-me.studio/.well-known/oauth-*`, `/oauth/*` | The MCP client's sign-in | Browser OAuth with PKCE, scope `mcp`. |
+| The signed upload URL the service returns | `scripts/upload_media.py`, only when the user asks to upload a file from the agent's computer | Sends that file's bytes; no redirect is followed. |
+
+Credentials: none are stored in the package. The user signs in to Social media studio in the browser, and the MCP client keeps the OAuth token. The plugin has no hooks, runs no shell command on its own, reads no environment variables, `.env` files or keys, and sends no telemetry.
+
 ## Develop and validate
 
 ```sh
@@ -83,7 +93,7 @@ With Node.js 18+ you can also rerun the public production probe:
 node scripts/check-mcp-posting.cjs
 ```
 
-It checks health, OAuth metadata, the exact 30-tool catalog, and denial of anonymous account access. It never registers an OAuth client, sends credentials, uploads media, or creates a post.
+It checks health, OAuth metadata, the exact 78-tool catalog, and denial of anonymous account access. It never registers an OAuth client, sends credentials, uploads media, or creates a post.
 
 To try the server in Grok Bot before the listing is live, ask the Bot in chat: "Add a custom MCP server called social-media-studio at https://api.so-me.studio/mcp/posting with the header X-MCP-Auth-Mode: oauth". Confirm the card, then select **Authorize** on the connect card and sign in to Social media studio. A custom server tests the connection and tools; it does not load this package's skill.
 
