@@ -1,14 +1,15 @@
 // Credential-free deployment smoke test. Never creates a post or OAuth session.
 const assert = require('node:assert/strict');
-// The 78 tools of the hosted posting endpoint: the 30 posting tools plus the 48 assistant
-// tools (approvals, team notes, Platform Sync, Auto-share, analytics, inbox and comments).
+// The 79 tools of the hosted posting endpoint: the 31 posting tools (Google Business Profile
+// locations included) plus the 48 assistant tools (approvals, team notes, Platform Sync,
+// Auto-share, analytics, inbox and comments).
 const expectedTools = [
   'validate_post_media', 'get_media_rules', 'list_posts', 'get_post', 'create_post', 'update_post',
   'schedule_post', 'unschedule_post', 'delete_post', 'retry_post', 'get_calendar_posts',
   'list_drafts', 'get_draft', 'create_draft', 'update_draft', 'delete_draft', 'convert_draft',
   'list_accounts', 'get_account', 'list_media', 'search_media', 'get_media_file',
   'list_media_folders', 'presign_media_upload', 'list_pinterest_boards', 'list_discord_channels',
-  'list_slack_channels', 'get_tiktok_creator_info', 'list_approvals', 'approve_post',
+  'list_slack_channels', 'get_tiktok_creator_info', 'list_gmb_locations', 'list_approvals', 'approve_post',
   'reject_post', 'update_review_comment', 'resubmit_post', 'list_post_comments',
   'add_post_comment', 'update_post_comment', 'delete_post_comment', 'mark_comments_as_read',
   'list_team_members', 'get_platform_sync_overview', 'get_platform_sync_history',
