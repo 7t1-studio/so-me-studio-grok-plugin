@@ -1,10 +1,10 @@
 # Social media studio for Grok Bot
 
-Plan, schedule, and publish your brand's social media posts from Grok Bot to the accounts you have connected in Social media studio. Destinations include X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, Mastodon, WordPress, Dev.to, Dribbble, Discord, and Slack. Write and save drafts, schedule a week of posts, create threads, add an automatic first comment, check images and videos against platform rules, and review or change your posting calendar.
+Plan, schedule, and publish your brand's social media posts from Grok Bot to the accounts you have connected in Social media studio. Destinations include X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, Mastodon, WordPress, Dev.to, Dribbble, Discord, Slack, and Google Business Profile. Write and save drafts, schedule a week of posts, create threads, add an automatic first comment, check images and videos against platform rules, and review or change your posting calendar.
 
 This is a **Cursor-format plugin for Grok Bot** with a Grok Build manifest, maintained by 7t1 Studio. Grok Bot installs plugins from the marketplace that xAI shares with Cursor; Grok Build, xAI's terminal coding agent, installs them from the [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) repository. The package connects to Social media studio's hosted MCP service; it does not run a new backend or need an xAI API key.
 
-**Release status:** version 1.3.0 adds the assistant tools of the hosted endpoint (78 tools in all): post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and inbox and comment replies. Version 1.2.1 added the Grok Build manifest (`.grok-plugin/plugin.json` and `.mcp.json`) for the xAI plugin marketplace listing. It was submitted to the [Grok Bot marketplace](https://x.ai/bot/marketplace/submit-a-plugin) on November 6, 2026. See [submission preparation](docs/submission.md), [OAuth readiness](docs/oauth-readiness.md), and [public endpoint evidence](docs/live-checks.json).
+**Release status:** version 1.4.0 adds Google Business Profile posting (`list_gmb_locations`, 79 tools in all). Version 1.3.0 added the assistant tools of the hosted endpoint: post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and inbox and comment replies. Version 1.2.1 added the Grok Build manifest (`.grok-plugin/plugin.json` and `.mcp.json`) for the xAI plugin marketplace listing. It was submitted to the [Grok Bot marketplace](https://x.ai/bot/marketplace/submit-a-plugin) on November 6, 2026. See [submission preparation](docs/submission.md), [OAuth readiness](docs/oauth-readiness.md), and [public endpoint evidence](docs/live-checks.json).
 
 ## What it includes
 
@@ -17,7 +17,7 @@ This is a **Cursor-format plugin for Grok Bot** with a Grok Build manifest, main
 - Publish now, schedule with a timezone, reschedule, or cancel upcoming posts.
 - Review the calendar and report actual publication status.
 
-The posting endpoint exposes 78 tools: posting, post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. Team management, account administration, billing, bulk deletion, and AI image or video generation are outside this plugin. Reddit and Google Business Profile posting are not supported in this release. Telegram and WhatsApp are outside the posting flow. Supported formats and post types depend on the destination and workspace entitlements.
+The posting endpoint exposes 79 tools: posting (Google Business Profile included), post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. Team management, account administration, billing, bulk deletion, and AI image or video generation are outside this plugin. Reddit posting is not supported in this release. Telegram and WhatsApp are outside the posting flow. Supported formats and post types depend on the destination and workspace entitlements.
 
 ## Connect
 
@@ -93,7 +93,7 @@ With Node.js 18+ you can also rerun the public production probe:
 node scripts/check-mcp-posting.cjs
 ```
 
-It checks health, OAuth metadata, the exact 78-tool catalog, and denial of anonymous account access. It never registers an OAuth client, sends credentials, uploads media, or creates a post.
+It checks health, OAuth metadata, the exact 79-tool catalog, and denial of anonymous account access. It never registers an OAuth client, sends credentials, uploads media, or creates a post.
 
 To try the server in Grok Bot before the listing is live, ask the Bot in chat: "Add a custom MCP server called social-media-studio at https://api.so-me.studio/mcp/posting with the header X-MCP-Auth-Mode: oauth". Confirm the card, then select **Authorize** on the connect card and sign in to Social media studio. A custom server tests the connection and tools; it does not load this package's skill.
 
